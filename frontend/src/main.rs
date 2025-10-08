@@ -1,6 +1,6 @@
+use gloo_net::http::Request;
 use leptos::*;
 use serde::{Deserialize, Serialize};
-use gloo_net::http::Request;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 struct Product {
@@ -35,11 +35,15 @@ fn App() -> impl IntoView {
     let (result_json, set_result_json) = create_signal(String::new());
 
     let api_base = option_env!("API_BASE_URL").unwrap_or("http://localhost:8080");
+    //let api_base = "https;://woocommerce-segmentation.onrender.com";
 
     // Load products on mount
     create_effect(move |_| {
         spawn_local(async move {
-            if let Ok(response) = Request::get(&format!("{}/api/products", api_base)).send().await {
+            if let Ok(response) = Request::get(&format!("{}/api/products", api_base))
+                .send()
+                .await
+            {
                 if let Ok(prods) = response.json::<Vec<Product>>().await {
                     set_products.set(prods);
                 }
