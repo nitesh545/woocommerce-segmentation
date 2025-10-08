@@ -153,3 +153,26 @@ pub async fn seed_database_if_empty(pool: &SqlitePool) -> Result<(), sqlx::Error
     log::info!("Successfully seeded 10,000 products!");
     Ok(())
 }
+
+use std::path::Path;
+
+pub async fn create_database_file() -> Result<(), Box<dyn std::error::Error>> {
+    let db_path = "./data/products.db";
+
+    // Create the data directory if it doesn't exist
+    if let Some(parent) = Path::new(db_path).parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+
+    // Check if database file already exists
+    if Path::new(db_path).exists() {
+        log::info!("Database file already exists at {}", db_path);
+        return Ok(());
+    }
+
+    // Create an empty database file
+    std::fs::File::create(db_path)?;
+    log::info!("Created database file at {}", db_path);
+
+    Ok(())
+}

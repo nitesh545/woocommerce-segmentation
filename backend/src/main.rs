@@ -84,6 +84,8 @@ async fn main() -> std::io::Result<()> {
     dotenv::dotenv().ok();
     env_logger::init();
 
+    db::create_database_file().await.expect("Failed to create database file");
+
     let pool = db::init_db().await.expect("Failed to initialize database");
     db::seed_database_if_empty(&pool).await.expect("Failed to seed database");
     let pool_data = web::Data::new(pool);
